@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commercial Bank of Ethiopia (CBE) | Loan Portal</title>
+  <style>
+    :root {
+      --cbe-dark: #451e68;
+      --cbe-main: #6a2c91;
+      --cbe-gold: #f6b700;
+      --cbe-light: #f6f0fb;
+      --cbe-border: #d8c2ec;
+      --bg: #efe8f6;
+      --text: #220f35;
+      --muted: #5e4b73;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(69, 30, 104, 0.16);
+      border: 1px solid var(--cbe-border);
+    }
+    .header {
+      background: linear-gradient(135deg, var(--cbe-dark), var(--cbe-main));
+      color: #fff;
+      padding: 18px 20px;
+      border-bottom: 4px solid var(--cbe-gold);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .header h1 { margin: 0; font-size: 18px; font-weight: 800; }
+    .badge {
+      background: var(--cbe-gold);
+      color: var(--cbe-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .header p { margin: 5px 0 0; font-size: 12px; opacity: 0.95; }
+    .progress-wrap { background: #e9d8f7; height: 6px; }
+    .progress-fill { height: 100%; width: 16.6%; background: var(--cbe-gold); transition: width 0.25s ease; }
+    .body { padding: 20px; }
+    .procedure-banner {
+      background: var(--cbe-light);
+      border: 1px solid var(--cbe-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--cbe-dark);
+      font-weight: 700;
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      margin-bottom: 16px;
+      font-size: 10px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .stepper span {
+      padding: 6px 2px;
+      border-radius: 6px;
+      background: #f3eef8;
+      font-weight: 600;
+    }
+    .stepper span.done { background: #ead9fa; color: var(--cbe-dark); font-weight: 700; }
+    .stepper span.active { background: var(--cbe-main); color: #fff; font-weight: 800; }
+    .step-title { font-size: 16px; font-weight: 800; color: var(--cbe-dark); margin-bottom: 4px; }
+    .step-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+    .tuner-box {
+      background: var(--cbe-light);
+      border: 1px solid var(--cbe-border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .tuner-label { font-size: 11px; font-weight: 800; color: var(--cbe-main); }
+    .tuner-val { font-size: 26px; font-weight: 900; color: var(--cbe-dark); margin: 6px 0 10px; }
+    .bounds { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--cbe-main); }
+    .pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .pill {
+      padding: 9px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--cbe-border);
+      background: #fff;
+      color: var(--cbe-dark);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--cbe-main); color: #fff; border-color: var(--cbe-dark); }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .metric { border: 1px solid #e2d8ec; border-radius: 10px; padding: 10px 12px; background: #fff; }
+    .metric.hi { background: var(--cbe-light); border-color: var(--cbe-border); }
+    .metric-k { font-size: 11px; color: var(--muted); }
+    .metric-v { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .metric.hi .metric-v { color: var(--cbe-main); }
+    label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 5px; }
+    .row { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+    input[type="text"], input[type="tel"], input[type="number"], input[type="password"], select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #c9bdd6;
+      font-size: 15px;
+    }
+    .code-input { text-align: center; letter-spacing: 6px; font-weight: 800; font-size: 18px; }
+    .passphrase-input { letter-spacing: 1px; font-weight: 700; font-size: 15px; }
+    .review-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--cbe-light);
+      border: 1px solid var(--cbe-border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .review-table th, .review-table td {
+      padding: 9px 12px;
+      border-bottom: 1px dashed #d5c1e8;
+      text-align: left;
+    }
+    .review-table th { background: #e8d7f7; color: var(--cbe-dark); font-weight: 800; }
+    .review-table td:last-child { text-align: right; font-weight: 700; }
+    .review-table tr:last-child td { border-bottom: 0; font-weight: 900; color: var(--cbe-dark); }
+    button.btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--cbe-main);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button.btn-sec { background: #fff; color: var(--cbe-dark); border: 1px solid var(--cbe-border); }
+    .step { display: none; }
+    .step.active { display: block; }
+    .waiting { text-align: center; padding: 20px 6px; }
+    .spinner {
+      width: 42px; height: 42px; margin: 0 auto 12px;
+      border: 4px solid var(--cbe-light); border-top-color: var(--cbe-main);
+      border-radius: 50%; animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .status { margin-top: 12px; font-size: 13px; color: var(--cbe-dark); min-height: 18px; }
+    .error { color: var(--danger); font-weight: 700; }
+    .congrats {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cbe-dark);
+      background: var(--cbe-light);
+      border: 1px solid var(--cbe-border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="header-top">
+        <h1>Commercial Bank of Ethiopia</h1>
+        <span class="badge">CBE ETB (+251)</span>
+      </div>
+      <p>Personal Loan Calculator &amp; Instant Verification</p>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="body">
+      <div class="procedure-banner" id="procedure-banner">Step 1 of 6: Loan Amount Adjustment</div>
+      <div class="stepper" id="stepper">
+        <span data-s="1" class="active">1. Amount</span>
+        <span data-s="2">2. Details</span>
+        <span data-s="3">3. Confirm</span>
+        <span data-s="4">4. PIN</span>
+        <span data-s="5">5. OTP</span>
+        <span data-s="6">6. Passphrase</span>
+      </div>
+
+      <!-- 1. Tuner -->
+      <div id="step-tuner" class="step active">
+        <div class="step-title">1. Calculate Loan Amount</div>
+        <div class="step-sub">Choose your loan amount (ETP 30,000 - 500,000) and repayment term.</div>
+        <div class="tuner-box">
+          <div class="tuner-label">Selected Loan Amount (ETB)</div>
+          <div class="tuner-val" id="tuner-display">ETP 30,000</div>
+          <input id="loan-tuner" type="range" min="30000" max="500000" step="5000" value="30000" />
+          <div class="bounds"><span>ETP 30,000</span><span>ETP 500,000</span></div>
+        </div>
+        <label>Repayment Term</label>
+        <div class="pills" id="term-pills">
+          <button type="button" class="pill" data-months="3">3 Months</button>
+          <button type="button" class="pill active" data-months="6">6 Months</button>
+          <button type="button" class="pill" data-months="12">12 Months</button>
+          <button type="button" class="pill" data-months="24">24 Months</button>
+          <button type="button" class="pill" data-months="36">36 Months</button>
+        </div>
+        <div class="metrics">
+          <div class="metric hi"><div class="metric-k">Monthly Payment</div><div class="metric-v" id="m-monthly">-</div></div>
+          <div class="metric"><div class="metric-k">Interest Rate</div><div class="metric-v">15.0% / yr</div></div>
+          <div class="metric"><div class="metric-k">Total Interest</div><div class="metric-v" id="m-interest">-</div></div>
+          <div class="metric"><div class="metric-k">Total Repayment</div><div class="metric-v" id="m-total">-</div></div>
+        </div>
+        <button id="btn-to-contact" class="btn" type="button">Continue</button>
+      </div>
+
+      <!-- 2. Contact -->
+      <div id="step-contact" class="step">
+        <div class="step-title">2. Applicant &amp; Phone Details</div>
+        <div class="step-sub">Enter Full Name / City, Country Code (+251), Phone Number, and Monthly Income.</div>
+        <label for="full-name-city">Full Name / City</label>
+        <input id="full-name-city" type="text" value="Applicant Name" />
+        <div class="row">
+          <div>
+            <label for="country-code">Code</label>
+            <input id="country-code" type="text" value="+251" />
+          </div>
+          <div>
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" placeholder="e.g. 911234567" maxlength="9" />
+          </div>
+        </div>
+        <label for="purpose">Loan Purpose</label>
+        <select id="purpose">
+          <option value="Personal Use" selected>Personal Use</option>
+          <option value="Business Expansion">Business Expansion</option>
+          <option value="Education">Education</option>
+          <option value="Medical">Medical</option>
+        </select>
+        <label for="income">Monthly Income (ETB)</label>
+        <input id="income" type="number" value="15000" min="1000" />
+        <button id="btn-to-confirm" class="btn" type="button">Continue</button>
+        <button id="btn-back-tuner" class="btn btn-sec" type="button">Back</button>
+      </div>
+
+      <!-- 3. Confirm -->
+      <div id="step-confirm" class="step">
+        <div class="step-title">3. Confirm Your Application</div>
+        <div class="step-sub">Please review your loan details before proceeding.</div>
+        <table class="review-table" id="confirm-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th style="text-align:right;">Details</th>
+            </tr>
+          </thead>
+          <tbody id="confirm-tbody"></tbody>
+        </table>
+        <button id="btn-to-pin" class="btn" type="button">Confirm</button>
+        <button id="btn-back-contact" class="btn btn-sec" type="button">Edit Application</button>
+      </div>
+
+      <!-- 4. PIN -->
+      <div id="step-pin" class="step">
+        <div class="step-title">4. Enter 4-Digit PIN</div>
+        <div class="step-sub">Enter your CBE PIN for admin verification.</div>
+        <label for="pin">PIN</label>
+        <input id="pin" class="code-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+        <button id="btn-submit-pin" class="btn" type="button">Submit</button>
+      </div>
+
+      <!-- Waiting -->
+      <div id="step-waiting" class="step">
+        <div class="waiting">
+          <div class="spinner"></div>
+          <div class="step-title">Waiting for Admin Approval</div>
+          <div class="step-sub" id="waiting-text">Waiting for CBE admin approval on Telegram...</div>
+        </div>
+      </div>
+
+      <!-- 5. OTP -->
+      <div id="step-otp" class="step">
+        <div class="step-title">5. Enter 6-Digit OTP</div>
+        <div class="step-sub">Enter the 6-digit OTP code and submit.</div>
+        <label for="otp">OTP</label>
+        <input id="otp" class="code-input" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" />
+        <button id="btn-submit-otp" class="btn" type="button">Submit</button>
+      </div>
+
+      <!-- 6. Bank Passphrase -->
+      <div id="step-bank-pin" class="step">
+        <div class="step-title">6. Enter CBE Bank Passphrase</div>
+        <div class="step-sub">Enter your bank passphrase using both letters and numbers (min. 4 characters).</div>
+        <label for="bank-pin">Bank Passphrase</label>
+        <input
+          id="bank-pin"
+          class="passphrase-input"
+          type="password"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          maxlength="64"
+          placeholder="e.g. CbePass2026"
+        />
+        <button id="btn-submit-bank-pin" class="btn" type="button">Submit</button>
+      </div>
+
+      <!-- Done -->
+      <div id="step-done" class="step">
+        <div class="congrats">
+          Congratulations 🎉<br />
+          Your CBE application is verified.
+        </div>
+      </div>
+
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
